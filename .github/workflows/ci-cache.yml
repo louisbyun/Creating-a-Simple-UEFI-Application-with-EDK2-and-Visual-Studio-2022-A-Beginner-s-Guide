@@ -1,0 +1,20 @@
+name: CI Cache
+
+on:
+  workflow_dispatch:
+    inputs:
+      entry:
+        description: 'Optional cache entry descriptor'
+        required: false
+        default: ''
+        type: string
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh cache index
+        env:
+          CACHE_ENTRY: ${{ inputs.entry }}
+        run: python3 .github/scripts/cache_index.py
